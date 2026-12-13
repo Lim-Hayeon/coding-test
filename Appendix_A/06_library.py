@@ -19,7 +19,7 @@ print(result)
 # 1-2. itertools
 # --------------------------------------------------
 # permutations(iteral,r) : r개 뽑아 나열하는 모든 경우의 수 (순열)
-from itertools import permutations
+from itertools import permutations # itertools 모듈에서 permutations 뽑아옴
 data = ["A","B","C"]
 result = list(permutations(data,3))
 print(result)
@@ -38,3 +38,39 @@ print(result)
 from itertools import combinations_with_replacement
 result = list(combinations_with_replacement(data,2))
 print(result)
+
+import heapq
+def heapsort(iterable) :
+    h = []
+    result = []
+    for value in iterable :
+        heapq.heappush(h, value)
+    print(h)
+    for _ in range(len(h)) :
+        result.append(heapq.heappop(h))
+    return result
+result = heapsort([1,3,5,7,9,2,4,6,8,0])
+print(result)
+
+# 1-4. bisect
+# --------------------------------------------------
+# bisect_left(a,x) : 정렬된 순서를 유지하면서 리스트 a에 데이터 x 를 삽입할 가장 왼쪽 인덱스
+# bisect_right(a,x) : 정렬된 순서를 유지하면서 리스트 a에 데이터 x 를 삽입할 가장 오른쪽 인덱스
+
+from bisect import bisect_left, bisect_right
+a = [1,2,4,4,8]
+x = 4
+
+print(bisect_left(a,x))
+print(bisect_right(a,x))
+
+# 값이 특정 범위에 속하는 원소의 개수 구할 수 있음
+def count_by_range(a, left_value, right_value) :
+    right_index = bisect_right(a,right_value)
+    left_index = bisect_left(a,left_value)
+    return right_index - left_index
+
+a = [1,2,3,3,3,3,4,4,8,9]
+
+print(count_by_range(a,4,4))
+print(count_by_range(a,-1,3))
