@@ -12,6 +12,15 @@
 # 입력: N M / x y 방향 (0부터 시작) / 맵 N줄
 # 출력: 방문한 칸의 수
 
+# input : 
+# 4 4
+# 1 1 0
+# 1 1 1 1
+# 1 0 0 1
+# 1 1 0 1
+# 1 1 1 1
+# output : 3
+
 n, m = map(int, input().split())
 x, y, dir = map(int, input().split())
 direction = [0,1,2,3]

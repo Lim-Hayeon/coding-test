@@ -1,4 +1,6 @@
-# 체스판에서 움직일 수 있는 나이트 위치 개수 세기
+# 8x8 체스판에서 움직일 수 있는 나이트 위치 개수 세기
+# input : a1
+# output : 2
 
 start = input()
 x = start[:1]
@@ -20,3 +22,5 @@ for dx,dy in steps :
         count+=1
 
 print(count)
+
+

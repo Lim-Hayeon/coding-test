@@ -15,9 +15,6 @@ for coin in coin_type :
 print(count)
 
 
-
-
-
 def greedy(n) :
     count = 0
     coins = [500,100,50,10]
