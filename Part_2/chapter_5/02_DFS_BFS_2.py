@@ -51,6 +51,17 @@ graph = [
 
 visited = [False]*9
 dfs(graph,1,visited)
+'''
+appand와 extend 차이
+a = [1]
+a.append([2, 3])
+print(a)   ->  [1, [2, 3]]   리스트가 원소 하나로 들어감
+for i in a 로 해도 [2,3]이 한 번에 나옴 -> 에러
+
+b = [1]
+b.extend([2, 3]) : += 와 유사함
+print(b)   ->  [1, 2, 3]    원소가 하나씩 들어감
+'''
 
 # 2-3. BFS 예제
 # --------------------------------------------------
@@ -59,6 +70,7 @@ from collections import deque
 def bfs(graph, start, visited) :
     queue = deque([start])
     visited[start] = True
+    # 큐가 빌 떄 까지
     while queue :
         # 선입 뽑아 출력
         v = queue.popleft()
@@ -70,3 +82,9 @@ def bfs(graph, start, visited) :
 
 visited = [False]*9
 bfs(graph, 1, visited)
+
+# while 조건 : 조건이 true 인 동안 반복
+# while 리스트,큐 : 리스크,큐가 빌 때까지 반복
+
+# BFS : 최단 거리/최소 이동 횟수
+# DFS : 가능한 모든 경우 계산

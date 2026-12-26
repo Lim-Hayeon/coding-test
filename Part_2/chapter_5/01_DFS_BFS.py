@@ -1,4 +1,7 @@
-# Stack
+# 1-1. stack
+# --------------------------------------------------
+# 선입후출
+
 stack = []
 
 stack.append(7)
@@ -13,8 +16,11 @@ stack.pop()
 print(stack)
 print(stack[::-1]) # 역순 출력
 
-# Queue
+# 1-2. Queue
+# --------------------------------------------------
 # Appendix_A 참고
+# 선입선출
+
 from collections import deque
 queue = deque()
 queue.append(7)
@@ -31,7 +37,8 @@ queue.reverse()
 print(queue)
 print(list(queue)) # list로 변환
 
-# 재귀 함수
+# 1-3. 재귀함수
+# --------------------------------------------------
 # def recursive_function() :
 #    print("재귀 함수 호출")
 #    recursive_function()

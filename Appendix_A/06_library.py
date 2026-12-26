@@ -72,5 +72,18 @@ def count_by_range(a, left_value, right_value) :
 
 a = [1,2,3,3,3,3,4,4,8,9]
 
-print(count_by_range(a,4,4))
-print(count_by_range(a,-1,3))
+print(count_by_range(a,4,4)) #8-6
+print(count_by_range(a,-1,3)) #6-0
+
+# 1-5. collections
+# --------------------------------------------------
+# deque : 양쪽에서 넣고 뺄 수 있는 큐
+
+from collections import deque
+
+data = deque([2,3,4])
+data.appendleft(1)
+data.append(5)
+
+print(data)
+print(list(data))

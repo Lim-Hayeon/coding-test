@@ -27,6 +27,7 @@ def maze_escape(x,y) :
         x,y = queue.popleft()
         for dx,dy in [(-1,0),(1,0),(0,-1),(0,1)] :
             nx,ny = x+dx, y+dy
+            # mon[nx][ny]==1 : 몬스터가 없는 곳 + 한번도 가지 않아 숫자가 리뉴얼되지 않은 곳
             if nx>=0 and nx<n and ny>=0 and ny<m and mon[nx][ny]==1 :
                 queue.append((nx,ny))
                 mon[nx][ny] = mon[x][y]+1
@@ -77,3 +78,24 @@ def bfs(x, y):
 
 # BFS를 수행한 결과 출력
 print(bfs(0, 0))
+
+
+from collections import deque
+n,m = map(int, input().split())
+mon = []
+for i in range(n) :
+    mon.append(list(map(int, input()))) 
+
+def bfs(x,y) :
+    queue = deque()
+    queue.append((x,y))
+    while queue :
+        x,y = queue.popleft()
+        for dx,dy in [(-1,0),(1,0),(0,-1),(0,1)] :
+            nx,ny = x+dx, y+dy
+            if nx>=0 and ny>=0 and nx<n and ny<m and mon[nx][ny]==1:
+                mon[nx][ny] = 1 + mon[x][y]
+                queue.append((nx,ny))
+    return mon[n-1][m-1]
+
+print(bfs(0,0))
