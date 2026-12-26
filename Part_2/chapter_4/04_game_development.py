@@ -12,13 +12,13 @@
 # 입력: N M / x y 방향 (0부터 시작) / 맵 N줄
 # 출력: 방문한 칸의 수
 
-# input : 
 # 4 4
 # 1 1 0
 # 1 1 1 1
 # 1 0 0 1
 # 1 1 0 1
 # 1 1 1 1
+
 # output : 3
 
 n, m = map(int, input().split())
@@ -61,8 +61,9 @@ d = [[0]*m for i in range(n)] # 갔던 곳인지?
 array = [] # 1:바다, 0:육지
 for _ in range(n) :
     array.append(list(map(int, input().split())))
+d[x][y] = 1
 
-# 왼쪾으로 회전
+# 왼쪽으로 회전
 def turn_left() :
     global direction
     direction -= 1
@@ -83,3 +84,14 @@ while True :
         count += 1
         turn_time = 0
         continue
+    else :
+        turn_time += 1
+    if turn_time == 4:
+        nx = x - dx[direction]
+        ny = y - dy[direction]
+        if array[nx][ny] ==0 :
+            x,y = nx,ny
+        else : 
+            break
+        turn_time = 0
+print(count)
