@@ -21,3 +21,5 @@ list.sort(reverse=True)
 
 for n in list :
     print(n, end=' ')
+# print(*list)
+# *은 리스트를 풀어서 출력해줌

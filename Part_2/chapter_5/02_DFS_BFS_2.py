@@ -51,6 +51,9 @@ graph = [
 
 visited = [False]*9
 dfs(graph,1,visited)
+
+
+
 '''
 appand와 extend 차이
 a = [1]
@@ -88,3 +91,4 @@ bfs(graph, 1, visited)
 
 # BFS : 최단 거리/최소 이동 횟수
 # DFS : 가능한 모든 경우 계산
+

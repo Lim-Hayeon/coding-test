@@ -24,6 +24,10 @@ sequential_search(n,target,array)
 # 변수 = 시작점, 끝점, 중간점(소수점 버림)
 # 시간 복잡도 : O(logN)
 
+# input
+#   10 7
+#   1 3 5 7 9 11 13 15 17 19
+
 # 재귀함수를 이용한 이진 탐색
 def binary_search(array,target,start,end) :
     if start>end:

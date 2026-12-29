@@ -2,6 +2,14 @@
 # 최대 k번의 바꿔치기 가능
 # 배열 A의 모든 원소 합 최대 되도록
 
+# INPUT
+#   5 3
+#   1 2 5 4 3
+#   5 5 6 6 5
+#
+# OUTPUT
+#   26
+
 n,k = map(int, input().split())
 A = list(map(int, input().split()))
 B = list(map(int, input().split()))
