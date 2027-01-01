@@ -26,7 +26,7 @@ INF = int(1e9)
 n,m = map(int, input().split()) # n(노드 수), m(간선 수)
 graph = [[INF] * (n+1) for _ in range(n+1)] # (n+1)x(n+1) 2차원 그래프 생성
 
-for a in range(1,n+1) :
+for a in range(1,n+1) : # 같은 노드끼리 cost는 0
     for b in range(1,n+1) :
         if a==b :
             graph[a][b] = 0

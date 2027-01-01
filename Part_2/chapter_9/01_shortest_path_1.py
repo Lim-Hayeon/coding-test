@@ -49,7 +49,7 @@ n,m = map(int, input().split())
 start = int(input()) # 시작 노드
 graph = [[] for i in range(n+1)] # 노드 1~n 까지 생성
 visited = [False] * (n+1)
-distance = INF * (n+1)
+distance = [INF] * (n+1)
 
 # 간선 정보 입력 받기
 for _ in range(m) :
@@ -68,14 +68,14 @@ def smallest_node() :
 def dijkstra(start) :
     distance[start] = 0
     visited[start] = True
-    for j in graph[start] : # graph = ()
-        distance[j[0]] = j[1]
-    for i in range(n-1) :
-        now = smallest_node()
+    for j in graph[start] : # graph[start] = (연결된 노드, 비용)
+        distance[j[0]] = j[1] # start와 연결된 노드 전부 바로 갔을 떄의 비용으로 변경
+    for i in range(n-1) : # start 제외 노드만큼
+        now = smallest_node() # 가장 distance 리스트 값이 짧은 노드
         visited[now] = True
         for j in graph[now]:
             cost = distance[now] + j[1]
-            if cost < distance[j[0]] :
+            if cost < distance[j[0]] : # 현재 distance 와 now를 거쳐왔을 때의 cost 비교
                 distance[j[0]] = cost
 
 dijkstra(start)
@@ -129,12 +129,13 @@ for _ in range(m) :
 
 def dijkstra(start) :
     q = []
-    heapq.heappush(q,(0,start))
+    heapq.heappush(q,(0,start)) # heapq 안에서는 (cost, node)
     distance[start] = 0
-    while q : 
+    while q : # visited는 필요 없어짐
         dist, now = heapq.heappop(q)  # 거리가 가장 짧은 것을 꺼냄
         # 이미 더 짧은 길로 처리한 노드면 무시
-        if distance[now] < dist :
+        if distance[now] < dist : # 이전 버전 distance가 q에 존재할 수 있음 
+            #(1,3),(10,3) (1,3)이 꺼내지고 막판에 (10,3)이 남게됨. 처리하면 안되니까 continue
             continue
         for i in graph[now] :
             cost = dist + i[1]

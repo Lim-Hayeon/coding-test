@@ -2,25 +2,25 @@
 # input : a1
 # output : 2
 
-start = input()
-x = start[:1]
 # x = ord(start[0]) - ord('a') + 1 도 가능
-y = start[-1:]
 
-alps = ["a","b","c","d","e","f","g","h"]
-nums = ["1","2","3","4","5","6","7","8"]
-steps = [(2,1),(2,-1),(-2,1),(-2,-1),(1,2),(1,-2),(-1,2),(-1,-2)]
+start = input()
+x = ord(start[0]) - ord('a') + 1
+y = int(start[1])
 
-x = nums[alps.index(x)]
-count = 0
+goto = [(2,1),(2,-1),(-2,1),(-2,-1),(1,2),(1,-2),(-1,2),(-1,-2)]
+cnt = 0
+for dx, dy in goto:
+    nx, ny = x + dx, y + dy
+    if 1 <= nx <= 8 and 1 <= ny <= 8:
+        cnt += 1
+print(cnt)
 
-for dx,dy in steps : 
-    nx, ny = int(x) + dx , int(y) + dy
-    if nx > 8 or nx < 1 or ny > 8 or ny < 1 :
-        continue
-    else :
-        count+=1
-
-print(count)
-
-
+# ord(문자): 문자 하나를 유니코드 번호(정수)로 바꿔주는 내장 함수
+#   ord('a') = 97, ord('b') = 98, ... ord('h') = 104
+# 알파벳은 번호가 연속이라 'a'를 빼고 1을 더하면 순서가 나옴
+#   ord('a') - ord('a') + 1 = 1
+#   ord('c') - ord('a') + 1 = 3
+# 대문자는 번호가 다름: ord('A') = 65
+# 반대 함수는 chr(번호): chr(97) = 'a'
+# 주의: 두 글자 이상 넣으면 TypeError (ord('ab') 불가)

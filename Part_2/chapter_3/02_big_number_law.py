@@ -11,8 +11,12 @@
 # 배열의 원소를 M번 더해 가장 큰 수를 만듦 
 # 단, 배열의 특정 인덱스의 수는 연속해서 K번까지만 더할 수 있음
 # (같은 수를 다시 쓰는 건 가능, 서로 다른 인덱스면 값이 같아도 다른 수로 봄)
+
+# input:
 # 5 8 3
 # 2 4 6 5 4
+# ouput : 46
+
 # 과정1
 def bignum () : 
     n,m,k = map(int,input().split())
@@ -52,4 +56,4 @@ def bignum2 () :
     print(total)
 
 
-bignum()
+bignum2()

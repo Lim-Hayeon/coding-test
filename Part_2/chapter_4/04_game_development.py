@@ -95,3 +95,35 @@ while True :
             break
         turn_time = 0
 print(count)
+
+
+n,m = map(int, input().split())
+x,y,dir = map(int, input().split())
+
+array = []
+for i in range(n) :
+    array.append(list(map(int, input().split())))
+
+# "U","R","D","L"
+direction = [0,1,2,3]
+dx = [-1,0,1,0]
+dy = [0,1,0,-1]
+d = [[0]*m for i in range(n)]
+# 가본적 있는지?
+cnt = 1
+d[x][y] = 1
+while True :
+    for i in range(4) :
+        dir = direction[dir-1]
+        nx,ny = x+dx[dir], y+dy[dir]
+        if 0 <= nx < n and 0 <= ny < m and d[nx][ny] == 0 and array[nx][ny] == 0 :
+            x,y = nx,ny
+            d[x][y] = 1
+            cnt += 1
+            break
+    else :
+        nx,ny = x + dx[dir-2], y + dy[dir-2]
+        if array[nx][ny] == 1 :
+            break
+        x,y = nx,ny
+print(cnt)
